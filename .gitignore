@@ -1,0 +1,26 @@
+# Archivos y carpetas a ignorar para seguridad y buenas prácticas
+# Base de datos
+/db.sqlite3
+
+# Archivos de configuración local
+.env
+
+# Carpeta de archivos subidos
+/media/
+
+# Archivos de caché y compilados
+__pycache__/
+*.pyc
+
+# Entorno virtual
+venv/
+
+# Archivos de migraciones (opcional, si no quieres subirlas)
+core/migrations/
+
+# Archivos de configuración de VS Code
+.vscode/
+
+# Otros archivos temporales
+*.log
+*.tmp

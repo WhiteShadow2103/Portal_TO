@@ -1,0 +1,29 @@
+<div id="modal-asignatura" class="modal-backdrop" style="display:none;">
+    <div class="modal-card">
+        <button class="modal-close" data-modal-close>&times;</button>
+        <h2>Nueva asignatura</h2>
+        <form id="asignatura-form" method="post" action="{% url 'asignatura_create' %}">
+            {% csrf_token %}
+            <div class="form-row">
+                <label>Nombre</label>
+                <input type="text" name="nombre" required />
+            </div>
+            <div class="form-row">
+                <label>Semestre</label>
+                <input type="text" name="semestre" placeholder="2025-1" />
+            </div>
+            <div class="form-row">
+                <label>Docente</label>
+                <input type="text" name="docente" />
+            </div>
+            <div class="form-row">
+                <label>Descripción</label>
+                <textarea name="descripcion" rows="3"></textarea>
+            </div>
+            <div class="form-actions">
+                <button class="btn" type="submit">Guardar</button>
+                <button type="button" class="btn btn-secondary" data-modal-close>Cancelar</button>
+            </div>
+        </form>
+    </div>
+</div>

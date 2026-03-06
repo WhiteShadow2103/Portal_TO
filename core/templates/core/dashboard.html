@@ -1,0 +1,49 @@
+{% extends "core/base.html" %}
+{% load static %}
+{% block content %}
+<div class="dashboard-container">
+    <div class="dashboard-title">
+        <h1>Portal TO</h1>
+        <img src="{% static 'img/logo.png' %}" class="img_logo d-inline-block align-text-top">
+    </div>
+
+    <div class="stats-container">
+        <div class="stat-card">
+            <div class="stat-label">Asignaturas</div>
+            <div class="stat-content">
+                <h3>{{ total_asignaturas }}</h3>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Recursos</div>
+            <div class="stat-number">{{ total_recursos }}</div>
+        </div>
+    </div>
+
+    <div class="buttons-container">
+        <div><a class="btn btn-primary btn-large" href="{% url 'asignaturas_list' %}">Ver asignaturas</a></div>
+        <div><a class="btn btn-primary btn-large" href="{% url 'recursos_list' %}">Ver recursos</a></div>
+    </div>
+
+    <div class="recent-resources-card">
+        <h2>Últimos recursos añadidos</h2>
+        {% if ultimos_recursos %}
+        <ul class="resources-list">
+            {% for r in ultimos_recursos %}
+            <li class="resource-item">
+                <strong>{{ r.titulo }}</strong>
+                {% if r.asignatura %}<span class="resource-subject"> — {{ r.asignatura.nombre }}</span>{% endif %}
+                <small class="resource-date">( {{ r.fecha_creacion|date:"d/m/Y H:i" }} )</small>
+            </li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <div class="empty-state">
+            <div class="empty-icon">📦</div>
+            <p>No hay recursos aún</p>
+            <a class="btn btn-contribute" href="{% url 'recursos_list' %}">¡Sé al primero en aportar!</a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

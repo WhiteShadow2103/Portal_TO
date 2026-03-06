@@ -1,0 +1,45 @@
+{% extends "core/base.html" %}
+{% load static %}
+
+{% block content %}
+<h1 class="text-center">
+    Asignaturas
+</h1>
+
+<div class="card">
+    <button type="button" class="btn" data-modal-open="#modal-asignatura">+ Nueva asignatura</button>
+    {% include 'modals/asignatura_form.html' %}
+</div>
+
+<div class="card">
+    <table id="tabla-asignaturas">
+        <thead>
+            <tr>
+                <th>Nombre</th>
+                <th>Semestre</th>
+                <th>Docente</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for a in asignaturas %}
+            <tr>
+                <td>{{ a.nombre }}</td>
+                <td>{{ a.semestre }}</td>
+                <td>{{ a.docente }}</td>
+                <td>
+                    <button type="button" class="btn btn-danger delete-btn" data-url="{% url 'asignatura_delete' a.id %}" data-nombre="{{ a.nombre }}">Eliminar</button>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="4">No hay asignaturas registradas.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+<!-- delete handled by core/js/modals.js -->
+{% endblock %}
+
+{% block extra_js %}{% endblock %}

@@ -1,0 +1,94 @@
+{% extends "core/base.html" %}
+{% load static %}
+
+{% block content %}
+<h1 class="text-center">
+    Recursos
+</h1>
+
+<div class="row">
+    
+</div>
+
+<div class="card">
+    <button type="button" class="btn" data-modal-open="#modal-recurso">+ Nuevo recurso</button>
+    {% include 'modals/recurso_form.html' %}
+</div>
+
+{% include 'modals/recurso_form.html' %}
+
+
+<div class="card">
+    <h2>Filtros</h2>
+    <form method="get" id="filtros-form">
+        <div class="form-row">
+            <label>Buscar por texto</label>
+            <input type="text" name="q" id="input-busqueda" value="{{ query }}" placeholder="Título, descripción..." />
+        </div>
+        <div class="form-row">
+            <label>Tipo de recurso</label>
+            <select name="tipo">
+                <option value="">-- Todos --</option>
+                <option value="clase" {% if tipo == "clase" %}selected{% endif %}>Clase</option>
+                <option value="pauta" {% if tipo == "pauta" %}selected{% endif %}>Pauta</option>
+                <option value="actividad" {% if tipo == "actividad" %}selected{% endif %}>Actividad</option>
+                <option value="modelo_teorico" {% if tipo == "modelo_teorico" %}selected{% endif %}>Modelo teórico
+                </option>
+                <option value="apunte" {% if tipo == "apunte" %}selected{% endif %}>Apunte</option>
+                <option value="otro" {% if tipo == "otro" %}selected{% endif %}>Otro</option>
+            </select>
+        </div>
+        <div class="form-row">
+            <label>Asignatura</label>
+            <select name="asignatura">
+                <option value="">-- Todas --</option>
+                {% for a in asignaturas %}
+                <option value="{{ a.id }}" {% if a.id|stringformat:"s" == asignatura_id %}selected{% endif %}>
+                    {{ a.nombre }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+        <button class="btn" type="submit">Aplicar filtros</button>
+    </form>
+</div>
+
+<div class="card">
+    <table id="tabla-recursos">
+        <thead>
+            <tr>
+                <th>Título</th>
+                <th>Asignatura</th>
+                <th>Tipo</th>
+                <th>Archivo</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for r in recursos %}
+            <tr>
+                <td>{{ r.titulo }}</td>
+                <td>{% if r.asignatura %}{{ r.asignatura.nombre }}{% else %}-{% endif %}</td>
+                <td>{{ r.get_tipo_recurso_display }}</td>
+                <td>
+                    {% if r.archivo %}
+                    <a href="{{ r.archivo.url }}" target="_blank">Ver</a>
+                    {% else %}
+                    -
+                    {% endif %}
+                </td>
+                <td>
+                    <button type="button" class="btn btn-danger delete-btn" data-url="{% url 'recurso_delete' r.id %}" data-titulo="{{ r.titulo }}">Eliminar</button>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5">No hay recursos registrados.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
+
+{% block extra_js %}{% endblock %}

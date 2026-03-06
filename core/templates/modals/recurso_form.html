@@ -1,0 +1,60 @@
+<div id="modal-recurso" class="modal-backdrop" style="display:none;">
+    <div class="modal-card">
+        <button class="modal-close" data-modal-close>&times;</button>
+        <h2>Nuevo recurso</h2>
+        <form id="recurso-form" method="post" enctype="multipart/form-data" action="{% url 'recurso_create' %}">
+            {% csrf_token %}
+
+            <div class="form-row">
+                <label>Título</label>
+                <input type="text" name="titulo" required />
+            </div>
+
+            <div class="form-row">
+                <label>Descripción</label>
+                <textarea name="descripcion" rows="3"></textarea>
+            </div>
+
+            <div class="form-row">
+                <label>Tipo de recurso</label>
+                <select name="tipo_recurso">
+                    <option value="clase">Clase</option>
+                    <option value="pauta">Pauta</option>
+                    <option value="actividad">Actividad</option>
+                    <option value="modelo_teorico">Modelo teórico</option>
+                    <option value="apunte">Apunte</option>
+                    <option value="otro">Otro</option>
+                </select>
+            </div>
+
+            <div class="form-row">
+                <label>Asignatura (opcional)</label>
+                <select name="asignatura">
+                    <option value="">-- Ninguna --</option>
+                    {% for a in asignaturas %}
+                    <option value="{{ a.id }}">{{ a.nombre }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-row">
+                <label>Etiquetas (mantén Ctrl para seleccionar varias)</label>
+                <select name="etiquetas" multiple size="5">
+                    {% for e in etiquetas %}
+                    <option value="{{ e.id }}">{{ e.nombre }} ({{ e.categoria }})</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-row">
+                <label>Archivo (PDF, PPT, etc.)</label>
+                <input type="file" name="archivo" />
+            </div>
+
+            <div class="form-actions">
+                <button class="btn" type="submit">Guardar</button>
+                <button type="button" class="btn btn-secondary" data-modal-close>Cancelar</button>
+            </div>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+
+{% load static %}
+
+<head>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <meta charset="UTF-8" />
+    <title>Portal TO</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {% block extra_head %}{% endblock %}
+</head>
+
+<body>
+    <header>
+        <nav>
+            <img src="{% static 'img/logo.png' %}" alt="Logo" class="logo d-inline-block align-text-top">
+            <a href="{% url 'dashboard' %}">Inicio</a>
+            <a href="{% url 'asignaturas_list' %}">Asignaturas</a>
+            <a href="{% url 'recursos_list' %}">Recursos</a>
+
+            <a href="#" class="nav-link disabled">¡Próximo!</a>
+            <a href="#" class="nav-link disabled">¡Próximo!</a>
+        </nav>
+    </header>
+    <div class="container">
+        {% block content %}{% endblock %}
+    </div>
+    <script src="{% static 'core/js/modals.js' %}"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+
+</html>
